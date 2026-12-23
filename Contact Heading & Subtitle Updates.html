@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VICKY CHO | Senior Live Event Producer · Show Caller · Production Manager</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond (Luxury Editorial Serif), Noto Serif TC, Plus Jakarta Sans & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Font Awesome for subtle minimal icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            inkgreen: {
+              950: '#091410',
+              900: '#0E1F1A',
+              800: '#152B24',
+              700: '#1D3930',
+            },
+            wood: {
+              100: '#EFE6D8', // Warm Birch / Parchment text
+              200: '#DFCBB2', // Warm Maple / Sand text
+              300: '#C5AA8B', // Cedar / Oak muted text
+              400: '#9E8264', // Walnut subtle accent
+              600: '#5C4936',
+            },
+            champagne: {
+              400: '#D4AF37',
+              500: '#C5A059', // Subtle hairline gold
+              600: '#9E7E3E',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Noto Serif TC"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'sans-serif'],
+          },
+          letterSpacing: {
+            luxury: '0.24em',
+            editorial: '0.14em',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom luxury editorial scrollbar & subtle textures */
+    body {
+      background-color: #0E1F1A;
+      color: #EFE6D8;
+      overflow-x: hidden;
+    }
+
+    /* Subtle noise / silk grain overlay for couture tactile feel */
+    .couture-grain {
+      background-image: radial-gradient(rgba(197, 160, 89, 0.04) 1px, transparent 0);
+      background-size: 32px 32px;
+    }
+
+    /* Hairline gold borders & hover states */
+    .gold-hairline {
+      border-color: rgba(197, 160, 89, 0.25);
+    }
+    .gold-hairline-strong {
+      border-color: rgba(197, 160, 89, 0.55);
+    }
+
+    /* Editorial image frame zoom */
+    .editorial-card img {
+      transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), filter 0.7s ease;
+    }
+    .editorial-card:hover img {
+      transform: scale(1.04);
+      filter: brightness(1.05);
+    }
+
+    /* Custom tab indicator transition */
+    .tab-btn {
+      position: relative;
+      transition: color 0.4s ease;
+    }
+    .tab-btn::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 50%;
+      width: 0;
+      height: 1px;
+      background-color: #C5A059;
+      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateX(-50%);
+    }
+    .tab-btn.active {
+      color: #EFE6D8;
+    }
+    .tab-btn.active::after {
+      width: 100%;
+    }
+
+    /* Modal fade animation */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-champagne-500/30 selection:text-wood-100">
+
+  <!-- ==================== STICKY EDITORIAL HEADER ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-inkgreen-950/90 backdrop-blur-md border-b gold-hairline transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 h-20 flex items-center justify-between">
+      <!-- Brand Monogram / Name -->
+      <a href="#top" class="group flex flex-col">
+        <span class="font-serif text-2xl sm:text-[26px] tracking-luxury text-wood-100 uppercase font-normal">
+          VICKY CHO
+        </span>
+        <span class="text-[9px] tracking-[0.32em] text-champagne-500 uppercase mt-0.5">
+          Show &amp; Event Direction
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center space-x-9 text-xs tracking-editorial uppercase text-wood-300">
+        <a href="#about" class="hover:text-wood-100 transition-colors" data-i18n="nav_about">Profile</a>
+        <a href="#core-pillars" class="hover:text-wood-100 transition-colors" data-i18n="nav_pillars">Core Roles</a>
+        <a href="#role-references" class="hover:text-wood-100 transition-colors" data-i18n="nav_role_ref">Role References</a>
+        <a href="#portfolio-domains" class="hover:text-wood-100 transition-colors" data-i18n="nav_domains">4 Core Sectors</a>
+        <a href="#capabilities" class="hover:text-wood-100 transition-colors" data-i18n="nav_cap">Capabilities</a>
+        <a href="#contact" class="hover:text-wood-100 transition-colors" data-i18n="nav_contact">Inquire</a>
+      </nav>
+
+      <!-- Right Controls: Language Switcher & Mobile Menu -->
+      <div class="flex items-center space-x-4">
+        <!-- Bilingual Toggle (CN / EN) -->
+        <button id="langToggle" onclick="toggleLanguage()" aria-label="Switch Language"
+          class="flex items-center space-x-2 px-3.5 py-1.5 rounded-full border gold-hairline-strong text-xs tracking-editorial text-wood-100 hover:bg-champagne-500/10 transition-all">
+          <span id="langLabelCN" class="text-wood-300">繁中</span>
+          <span class="text-wood-400 text-[10px]">/</span>
+          <span id="langLabelEN" class="text-champagne-400 font-medium">EN</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 text-wood-100 hover:text-champagne-400 focus:outline-none">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-inkgreen-950 border-b gold-hairline px-6 py-6 space-y-4">
+      <a href="#about" onclick="toggleMobileMenu()" class="block text-xs tracking-luxury uppercase text-wood-200 py-2 border-b border-wood-600/20" data-i18n="nav_about">Profile</a>
+      <a href="#core-pillars" onclick="toggleMobileMenu()" class="block text-xs tracking-luxury uppercase text-wood-200 py-2 border-b border-wood-600/20" data-i18n="nav_pillars">Core Roles</a>
+      <a href="#role-references" onclick="toggleMobileMenu()" class="block text-xs tracking-luxury uppercase text-wood-200 py-2 border-b border-wood-600/20" data-i18n="nav_role_ref">Role References</a>
+      <a href="#portfolio-domains" onclick="toggleMobileMenu()" class="block text-xs tracking-luxury uppercase text-wood-200 py-2 border-b border-wood-600/20" data-i18n="nav_domains">4 Core Sectors</a>
+      <a href="#capabilities" onclick="toggleMobileMenu()" class="block text-xs tracking-luxury uppercase text-wood-200 py-2 border-b border-wood-600/20" data-i18n="nav_cap">Capabilities</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block text-xs tracking-luxury uppercase text-champagne-400 py-2" data-i18n="nav_contact">Inquire</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION (HAUTE COUTURE EDITORIAL) ==================== -->
+  <section id="top" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 couture-grain border-b gold-hairline overflow-hidden">
+    <!-- Subtle radial ambient glow -->
+    <div class="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 w-[780px] h-[420px] bg-champagne-500/5 blur-[130px] rounded-full"></div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 relative z-10">
+      <!-- Top Editorial Kicker -->
+      <div class="text-center mb-10 sm:mb-14">
+        <p class="text-[11px] sm:text-xs tracking-[0.35em] uppercase text-champagne-500 mb-4" data-i18n="hero_kicker">
+          HONG KONG · SHANGHAI · INTERNATIONAL LIVE PRODUCTION
+        </p>
+        <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl text-wood-100 font-normal tracking-wide leading-[1.12]">
+          VICKY CHO
+        </h1>
+        <div class="w-16 h-[1px] bg-champagne-500/70 mx-auto my-6"></div>
+        <p class="font-serif italic text-xl sm:text-2xl lg:text-3xl text-wood-200 max-w-3xl mx-auto leading-relaxed" data-i18n="hero_subtitle">
+          Two Decades of Couture Show Direction &amp; Live Production Mastery — Focused on High-Value Commercial Delivery
+        </p>
+      </div>
+
+      <!-- Three Core Commercial Titles Ribbon -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-champagne-500/25 border gold-hairline rounded-xl overflow-hidden mb-14">
+        <a href="#role-references" onclick="selectRoleTab('producer')" class="bg-inkgreen-950/95 hover:bg-inkgreen-800/90 transition-colors p-6 sm:p-8 text-center group">
+          <span class="text-[10px] tracking-[0.28em] text-champagne-500 uppercase block mb-2">01 · COMMERCIAL VALUE</span>
+          <h2 class="font-serif text-2xl sm:text-[26px] text-wood-100 group-hover:text-champagne-400 transition-colors">
+            Senior Live Event Producer
+          </h2>
+          <p class="text-xs text-wood-300 mt-2 tracking-wider" data-i18n="hero_role1_sub">
+            End-to-End Event Architecture &amp; Client Delivery
+          </p>
+        </a>
+
+        <a href="#role-references" onclick="selectRoleTab('showcaller')" class="bg-inkgreen-950/95 hover:bg-inkgreen-800/90 transition-colors p-6 sm:p-8 text-center group">
+          <span class="text-[10px] tracking-[0.28em] text-champagne-500 uppercase block mb-2">02 · PRECISION EXECUTION</span>
+          <h2 class="font-serif text-2xl sm:text-[26px] text-wood-100 group-hover:text-champagne-400 transition-colors">
+            Show Caller
+          </h2>
+          <p class="text-xs text-wood-300 mt-2 tracking-wider" data-i18n="hero_role2_sub">
+            Precision Live Cueing &amp; Multi-Departmental Control
+          </p>
+        </a>
+
+        <a href="#role-references" onclick="selectRoleTab('pm')" class="bg-inkgreen-950/95 hover:bg-inkgreen-800/90 transition-colors p-6 sm:p-8 text-center group">
+          <span class="text-[10px] tracking-[0.28em] text-champagne-500 uppercase block mb-2">03 · TECHNICAL ARCHITECTURE</span>
+          <h2 class="font-serif text-2xl sm:text-[26px] text-wood-100 group-hover:text-champagne-400 transition-colors">
+            Production Manager
+          </h2>
+          <p class="text-xs text-wood-300 mt-2 tracking-wider" data-i18n="hero_role3_sub">
+            Technical Engineering, Logistics &amp; Onsite Execution
+          </p>
+        </a>
+      </div>
+
+      <!-- Editorial Visual Showcase Frame (Signature Production Showreel) -->
+      <div id="about" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 relative rounded-2xl overflow-hidden border gold-hairline editorial-card bg-inkgreen-950 aspect-[16/10]">
+          <img
+            src="https://img.youtube.com/vi/3EJ8iOpSJbs/hqdefault.jpg"
+            alt="Vicky Cho Signature Production Showreel"
+            onerror="this.src='https://placehold.co/1200x750/0A1713/C5AA8B?text=SIGNATURE+PRODUCTION+SHOWREEL'"
+            class="w-full h-full object-cover opacity-90"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-inkgreen-950/90 via-transparent to-transparent"></div>
+          <div class="absolute bottom-5 left-6 right-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <span class="text-[10px] tracking-[0.25em] uppercase text-champagne-400 block" data-i18n="hero_caption_tag">
+                SIGNATURE PRODUCTION SHOWREEL
+              </span>
+            </div>
+            <button onclick="openMediaModal('SIGNATURE PRODUCTION SHOWREEL', SIGNATURE_SHOWREEL_URL)" class="px-5 py-2.5 rounded-full border gold-hairline-strong bg-inkgreen-950/80 hover:bg-champagne-500 hover:text-inkgreen-950 text-wood-100 text-xs tracking-editorial uppercase transition-all flex items-center space-x-2">
+              <i class="fa-solid fa-play text-[10px]"></i>
+              <span data-i18n="btn_showreel">Watch Showreel</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-6 lg:pl-6">
+          <div class="inline-block px-3 py-1 rounded-full border gold-hairline text-[10px] tracking-[0.25em] text-champagne-400 uppercase" data-i18n="about_badge">
+            CHIEF PRODUCER &amp; FOUNDER OF OOBE
+          </div>
+          <h3 class="font-serif text-3xl sm:text-4xl text-wood-100 leading-snug" data-i18n="about_headline">
+            Theatrical Precision Meets Global Luxury &amp; Mega-Scale Spectacles
+          </h3>
+          <p class="text-sm sm:text-[15px] text-wood-200 leading-relaxed font-light" data-i18n="about_desc">
+            An honours graduate of The Hong Kong Academy for Performing Arts (HKAPA) majoring in Stage &amp; Technical Management, Vicky Cho brings over 20 years of personal hands-on leadership across luxury fashion shows, mega-festivals, and international summits. As Founder &amp; Chief Producer of Out Of Box Experience (OOBE), she also serves as a Part-Time Lecturer at HKAPA and holds a Hong Kong Special Effects &amp; Pyrotechnics Operator license.
+          </p>
+
+          <!-- Key Credentials Bar -->
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t gold-hairline">
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl text-champagne-400">20+</div>
+              <div class="text-[11px] text-wood-300 mt-1" data-i18n="stat_years">Years Live Mastery</div>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl text-champagne-400">HKAPA</div>
+              <div class="text-[11px] text-wood-300 mt-1" data-i18n="stat_hkapa">Honours Alumni &amp; Lecturer</div>
+            </div>
+            <div>
+              <div class="font-serif text-2xl sm:text-3xl text-champagne-400">OOBE</div>
+              <div class="text-[11px] text-wood-300 mt-1" data-i18n="stat_oobe">Founder &amp; Chief Producer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 1: THREE CORE COMMERCIAL ROLES ==================== -->
+  <section id="core-pillars" class="py-20 lg:py-28 border-b gold-hairline bg-inkgreen-950/60">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="max-w-3xl mb-14">
+        <p class="text-xs tracking-[0.3em] uppercase text-champagne-500 mb-3" data-i18n="pillars_kicker">
+          CORE COMMERCIAL POSITIONING
+        </p>
+        <h2 class="font-serif text-3xl sm:text-5xl text-wood-100 font-normal" data-i18n="pillars_title">
+          Three High-Value Commercial Roles
+        </h2>
+        <p class="text-sm sm:text-base text-wood-300 mt-4 leading-relaxed font-light" data-i18n="pillars_subtitle">
+          Positioning Vicky Cho’s individual expertise around the three highest-value commercial mandates required by luxury maisons, entertainment groups, and global enterprises.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Pillar 1 -->
+        <div class="rounded-2xl border gold-hairline bg-inkgreen-900/70 p-8 sm:p-10 flex flex-col justify-between hover:border-champagne-500/60 transition-all duration-500">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-serif text-3xl text-champagne-400">01</span>
+              <span class="text-[10px] tracking-[0.22em] uppercase px-3 py-1 rounded-full border gold-hairline text-wood-200" data-i18n="role1_tag">
+                END-TO-END DELIVERY
+              </span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-wood-100 mb-2">
+              Senior Live Event Producer
+            </h3>
+            <p class="text-xs tracking-editorial uppercase text-champagne-500 mb-5" data-i18n="role1_cn">
+              Concept to Final Onsite Delivery
+            </p>
+            <p class="text-sm text-wood-200 leading-relaxed mb-6 font-light" data-i18n="role1_desc">
+              Personally leading productions from initial creative conceptualization, budget governance, and executive client liaison through cross-functional integration and flawless final delivery.
+            </p>
+            <div class="pt-5 border-t gold-hairline">
+              <span class="text-[11px] uppercase tracking-wider text-wood-400 block mb-2" data-i18n="scope_label">Key Applications:</span>
+              <p class="text-xs sm:text-sm text-wood-100 font-medium" data-i18n="role1_scope">
+                Concerts · Luxury Brand Activations · Festivals · Corporate Galas
+              </p>
+            </div>
+          </div>
+          <a href="#role-references" onclick="selectRoleTab('producer')" class="mt-8 inline-flex items-center justify-between w-full py-3 px-4 rounded-xl border gold-hairline text-xs tracking-editorial uppercase text-wood-100 hover:bg-champagne-500 hover:text-inkgreen-950 transition-all">
+            <span data-i18n="btn_view_role_cases">Explore Role References</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Pillar 2 -->
+        <div class="rounded-2xl border gold-hairline bg-inkgreen-900/70 p-8 sm:p-10 flex flex-col justify-between hover:border-champagne-500/60 transition-all duration-500">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-serif text-3xl text-champagne-400">02</span>
+              <span class="text-[10px] tracking-[0.22em] uppercase px-3 py-1 rounded-full border gold-hairline text-wood-200" data-i18n="role2_tag">
+                LIVE SHOW CONTROL
+              </span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-wood-100 mb-2">
+              Show Caller
+            </h3>
+            <p class="text-xs tracking-editorial uppercase text-champagne-500 mb-5" data-i18n="role2_cn">
+              Real-Time Cueing &amp; Stage Orchestration
+            </p>
+            <p class="text-sm text-wood-200 leading-relaxed mb-6 font-light" data-i18n="role2_desc">
+              Commanding the live show deck—synchronizing stage automation, audio, lighting, LED visuals, pyrotechnics, and performers with split-second precision.
+            </p>
+            <div class="pt-5 border-t gold-hairline">
+              <span class="text-[11px] uppercase tracking-wider text-wood-400 block mb-2" data-i18n="scope_label">Key Applications:</span>
+              <p class="text-xs sm:text-sm text-wood-100 font-medium" data-i18n="role2_scope">
+                Live Shows · Award Ceremonies · Global Broadcasts · Flagship Launches
+              </p>
+            </div>
+          </div>
+          <a href="#role-references" onclick="selectRoleTab('showcaller')" class="mt-8 inline-flex items-center justify-between w-full py-3 px-4 rounded-xl border gold-hairline text-xs tracking-editorial uppercase text-wood-100 hover:bg-champagne-500 hover:text-inkgreen-950 transition-all">
+            <span data-i18n="btn_view_role_cases">Explore Role References</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- Pillar 3 -->
+        <div class="rounded-2xl border gold-hairline bg-inkgreen-900/70 p-8 sm:p-10 flex flex-col justify-between hover:border-champagne-500/60 transition-all duration-500">
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-serif text-3xl text-champagne-400">03</span>
+              <span class="text-[10px] tracking-[0.22em] uppercase px-3 py-1 rounded-full border gold-hairline text-wood-200" data-i18n="role3_tag">
+                TECHNICAL &amp; LOGISTICS
+              </span>
+            </div>
+            <h3 class="font-serif text-2xl sm:text-3xl text-wood-100 mb-2">
+              Production Manager
+            </h3>
+            <p class="text-xs tracking-editorial uppercase text-champagne-500 mb-5" data-i18n="role3_cn">
+              Schedules, Vendors &amp; Technical Execution
+            </p>
+            <p class="text-sm text-wood-200 leading-relaxed mb-6 font-light" data-i18n="role3_desc">
+              Orchestrating master build/dismantle schedules, structural rigging approvals, technical crews, cross-border vendors, and high-complexity onsite execution.
+            </p>
+            <div class="pt-5 border-t gold-hairline">
+              <span class="text-[11px] uppercase tracking-wider text-wood-400 block mb-2" data-i18n="scope_label">Key Applications:</span>
+              <p class="text-xs sm:text-sm text-wood-100 font-medium" data-i18n="role3_scope">
+                Mega Festivals · Touring Productions · Arena Builds · Brand Experiences
+              </p>
+            </div>
+          </div>
+          <a href="#role-references" onclick="selectRoleTab('pm')" class="mt-8 inline-flex items-center justify-between w-full py-3 px-4 rounded-xl border gold-hairline text-xs tracking-editorial uppercase text-wood-100 hover:bg-champagne-500 hover:text-inkgreen-950 transition-all">
+            <span data-i18n="btn_view_role_cases">Explore Role References</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: DEDICATED JOB REFERENCE PAGES BY CORE ROLE ==================== -->
+  <section id="role-references" class="py-20 lg:py-28 border-b gold-hairline couture-grain">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <p class="text-xs tracking-[0.3em] uppercase text-champagne-500 mb-3" data-i18n="roleref_kicker">
+          ROLE-SPECIFIC JOB REFERENCES
+        </p>
+        <h2 class="font-serif text-3xl sm:text-5xl text-wood-100 font-normal" data-i18n="roleref_title">
+          Dedicated Job Reference Portfolios
+        </h2>
+        <p class="text-sm text-wood-300 mt-4 font-light" data-i18n="roleref_subtitle">
+          Switch between the three commercial roles to inspect Vicky Cho’s individual scope of responsibilities, onsite photography, and video archives.
+        </p>
+      </div>
+
+      <!-- Luxury Couture Role Switcher Tabs -->
+      <div class="flex flex-wrap justify-center border-b gold-hairline mb-12 gap-2 sm:gap-8">
+        <button id="tab-producer" onclick="selectRoleTab('producer')" class="tab-btn active px-4 py-4 text-xs sm:text-sm tracking-editorial uppercase text-wood-300 hover:text-wood-100">
+          01. Senior Live Event Producer
+        </button>
+        <button id="tab-showcaller" onclick="selectRoleTab('showcaller')" class="tab-btn px-4 py-4 text-xs sm:text-sm tracking-editorial uppercase text-wood-300 hover:text-wood-100">
+          02. Show Caller
+        </button>
+        <button id="tab-pm" onclick="selectRoleTab('pm')" class="tab-btn px-4 py-4 text-xs sm:text-sm tracking-editorial uppercase text-wood-300 hover:text-wood-100">
+          03. Production Manager
+        </button>
+      </div>
+
+      <!-- Dynamic Role Reference Container -->
+      <div id="roleReferenceContent" class="animate-fade-up">
+        <!-- Populated via JavaScript for rich bilingual switching & clean state -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: FOUR CORE EVENT DOMAINS (DETAILED BREAKDOWN) ==================== -->
+  <section id="portfolio-domains" class="py-20 lg:py-28 border-b gold-hairline bg-inkgreen-950/70">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6">
+        <div>
+          <p class="text-xs tracking-[0.3em] uppercase text-champagne-500 mb-3" data-i18n="domains_kicker">
+            CURATED PORTFOLIO BY SECTOR
+          </p>
+          <h2 class="font-serif text-3xl sm:text-5xl text-wood-100 font-normal" data-i18n="domains_title">
+            Four Core Work Domains in Detail
+          </h2>
+        </div>
+        <p class="text-sm text-wood-300 max-w-md font-light" data-i18n="domains_desc">
+          A detailed breakdown of Vicky Cho’s track record across Luxury Branding Events, Gala Dinners, Live Concerts &amp; Festivals, and International Conferences.
+        </p>
+      </div>
+
+      <!-- Domain Filter Buttons -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-12">
+        <button onclick="filterDomain('luxury')" id="dom-btn-luxury" class="domain-btn active-domain text-left p-4 sm:p-5 rounded-xl border gold-hairline-strong bg-inkgreen-800/90 transition-all">
+          <span class="text-[10px] tracking-[0.25em] text-champagne-400 block">01</span>
+          <span class="font-serif text-lg sm:text-xl text-wood-100 block mt-1">Luxury Branding Event</span>
+          <span class="text-[11px] text-wood-300 block mt-1" data-i18n="dom1_sub">Haute Couture Runways &amp; High Jewelry VIP</span>
+        </button>
+
+        <button onclick="filterDomain('gala')" id="dom-btn-gala" class="domain-btn text-left p-4 sm:p-5 rounded-xl border gold-hairline bg-inkgreen-900/50 hover:bg-inkgreen-800/50 transition-all">
+          <span class="text-[10px] tracking-[0.25em] text-champagne-400 block">02</span>
+          <span class="font-serif text-lg sm:text-xl text-wood-100 block mt-1">Gala &amp; Annual Dinner</span>
+          <span class="text-[11px] text-wood-300 block mt-1" data-i18n="dom2_sub">Multi-Hall Banquets &amp; Award Ceremonies</span>
+        </button>
+
+        <button onclick="filterDomain('concert')" id="dom-btn-concert" class="domain-btn text-left p-4 sm:p-5 rounded-xl border gold-hairline bg-inkgreen-900/50 hover:bg-inkgreen-800/50 transition-all">
+          <span class="text-[10px] tracking-[0.25em] text-champagne-400 block">03</span>
+          <span class="font-serif text-lg sm:text-xl text-wood-100 block mt-1">Live Show, Concert &amp; Festival</span>
+          <span class="text-[11px] text-wood-300 block mt-1" data-i18n="dom3_sub">Mega Music Festivals &amp; SFX Spectaculars</span>
+        </button>
+
+        <button onclick="filterDomain('conference')" id="dom-btn-conference" class="domain-btn text-left p-4 sm:p-5 rounded-xl border gold-hairline bg-inkgreen-900/50 hover:bg-inkgreen-800/50 transition-all">
+          <span class="text-[10px] tracking-[0.25em] text-champagne-400 block">04</span>
+          <span class="font-serif text-lg sm:text-xl text-wood-100 block mt-1">Conference &amp; Meeting</span>
+          <span class="text-[11px] text-wood-300 block mt-1" data-i18n="dom4_sub">Global Summits &amp; Rapid Scene-Change Forums</span>
+        </button>
+      </div>
+
+      <!-- Domain Detailed Display Area -->
+      <div id="domainDetailContainer" class="animate-fade-up">
+        <!-- Dynamically rendered with rich breakdown & YouTube embeds -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: ADDITIONAL CAPABILITIES & ACADEMIC CREDENTIALS ==================== -->
+  <section id="capabilities" class="py-20 lg:py-24 border-b gold-hairline couture-grain">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5">
+          <p class="text-xs tracking-[0.3em] uppercase text-champagne-500 mb-3" data-i18n="cap_kicker">
+            ADDITIONAL CAPABILITIES &amp; HERITAGE
+          </p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-wood-100 font-normal leading-tight" data-i18n="cap_title">
+            Supporting Roles &amp; Theatrical Heritage
+          </h2>
+          <p class="text-sm text-wood-300 mt-4 leading-relaxed font-light" data-i18n="cap_desc">
+            Backed by Vicky’s hands-on mastery in Show Direction, Stage Management, and Floor Management, ensuring seamless leadership across every tier of production.
+          </p>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <!-- Additional Role 1: Show Director -->
+          <div class="p-6 rounded-xl border gold-hairline bg-inkgreen-950/70">
+            <span class="text-[10px] tracking-[0.24em] text-champagne-400 uppercase">ARTISTIC &amp; VISUAL DIRECTION</span>
+            <h3 class="font-serif text-2xl text-wood-100 mt-1">Show Director</h3>
+            <p class="text-xs text-wood-300 mt-2 leading-relaxed font-light" data-i18n="cap_director">
+              Show Director: Crafting narrative arcs, visual dramaturgy, multimedia scripts, lighting moods, and choreography (e.g., LeSports 270° Digital Stadium Opening).
+            </p>
+          </div>
+
+          <!-- Additional Role 2: Stage Manager -->
+          <div class="p-6 rounded-xl border gold-hairline bg-inkgreen-950/70">
+            <span class="text-[10px] tracking-[0.24em] text-champagne-400 uppercase">BACKSTAGE COMMAND</span>
+            <h3 class="font-serif text-2xl text-wood-100 mt-1">Stage Manager</h3>
+            <p class="text-xs text-wood-300 mt-2 leading-relaxed font-light" data-i18n="cap_sm">
+              Stage Manager: HKAPA-trained command of backstage operations, artist &amp; VIP flow, rapid scenic shifts, and live contingency protocols.
+            </p>
+          </div>
+
+          <!-- Additional Role 3: Floor Manager -->
+          <div class="p-6 rounded-xl border gold-hairline bg-inkgreen-950/70">
+            <span class="text-[10px] tracking-[0.24em] text-champagne-400 uppercase">ONSITE HOSPITALITY &amp; FLOW</span>
+            <h3 class="font-serif text-2xl text-wood-100 mt-1">Floor Manager</h3>
+            <p class="text-xs text-wood-300 mt-2 leading-relaxed font-light" data-i18n="cap_fm">
+              Floor Manager: Precision front-of-house orchestration for VIP red carpets, gala service pacing, and multi-hall synchronization (e.g., Chow Tai Fook 220-table gala).
+            </p>
+          </div>
+
+          <!-- Additional Role 4: Licensed SFX & HKAPA Lecturer -->
+          <div class="p-6 rounded-xl border gold-hairline bg-inkgreen-950/70">
+            <span class="text-[10px] tracking-[0.24em] text-champagne-400 uppercase">SPECIAL EFFECTS &amp; MENTORSHIP</span>
+            <h3 class="font-serif text-2xl text-wood-100 mt-1" data-i18n="cap_sfx_title">Licensed SFX &amp; HKAPA Lecturer</h3>
+            <p class="text-xs text-wood-300 mt-2 leading-relaxed font-light" data-i18n="cap_sfx">
+              Licensed Hong Kong Pyrotechnics &amp; Special Effects Operator ("A Symphony of Lights", Wine &amp; Dine Festival); Part-Time Lecturer at HKAPA since 2017.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: PRIVATE CONCIERGE & CONTACT FORM ==================== -->
+  <section id="contact" class="py-20 lg:py-28 bg-inkgreen-950">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <!-- Left Contact Info -->
+        <div class="lg:col-span-5 space-y-8">
+          <div>
+            <p class="text-xs tracking-[0.3em] uppercase text-champagne-500 mb-3" data-i18n="contact_kicker">
+              DIRECT ENGAGEMENT &amp; COLLABORATION
+            </p>
+            <h2 class="font-serif text-3xl sm:text-5xl text-wood-100 font-normal" data-i18n="contact_title">
+              Connect with<br /><span class="whitespace-nowrap">Vicky Cho</span>
+            </h2>
+            <p class="text-sm text-wood-300 mt-4 leading-relaxed font-light" data-i18n="contact_subtitle">
+              For direct hiring, freelance commissions, or collaboration opportunities, please contact Vicky Cho. Leave your contact details and brief below for a personal response.
+            </p>
+          </div>
+
+          <div class="space-y-5 pt-6 border-t gold-hairline text-sm">
+            <div class="flex items-start space-x-4">
+              <i class="fa-regular fa-user text-champagne-400 mt-1"></i>
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-wood-400 block" data-i18n="contact_agency_lbl">Principal &amp; Founder</span>
+                <span class="text-wood-100">Vicky Cho (Founder of OOBE)</span>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-4">
+              <i class="fa-regular fa-envelope text-champagne-400 mt-1"></i>
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-wood-400 block" data-i18n="contact_email_lbl">Direct Email</span>
+                <span class="text-wood-100">Vicky@oobeentertainment.com</span>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-4">
+              <i class="fa-solid fa-phone text-champagne-400 mt-1 text-xs"></i>
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-wood-400 block" data-i18n="contact_phone_lbl">Direct</span>
+                <span class="text-wood-100">+1 672 866 2799</span>
+              </div>
+            </div>
+
+            <div class="flex items-start space-x-4">
+              <i class="fa-solid fa-location-dot text-champagne-400 mt-1 text-xs"></i>
+              <div>
+                <span class="text-[11px] uppercase tracking-wider text-wood-400 block" data-i18n="contact_loc_lbl">Availability &amp; Hubs</span>
+                <span class="text-wood-100" data-i18n="contact_loc_val">Canada (all provinces) · USA · Hong Kong · Macau · Shanghai &amp; GBA · International Touring</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Contact Form -->
+        <div class="lg:col-span-7">
+          <form id="inquiryForm" onsubmit="handleFormSubmit(event)" class="rounded-2xl border gold-hairline bg-inkgreen-900/60 p-6 sm:p-10 space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-xs tracking-editorial uppercase text-wood-200 mb-2" data-i18n="form_name">
+                  Your Name *
+                </label>
+                <input type="text" id="senderName" required
+                  placeholder="e.g. Sophia Chen"
+                  class="w-full px-4 py-3 rounded-xl bg-inkgreen-950/90 border gold-hairline text-wood-100 placeholder-wood-400/50 text-sm focus:outline-none focus:border-champagne-400 transition-colors" />
+              </div>
+
+              <div>
+                <label class="block text-xs tracking-editorial uppercase text-wood-200 mb-2" data-i18n="form_company">
+                  Company / Maison
+                </label>
+                <input type="text" id="senderCompany"
+                  placeholder="e.g. Luxury Maison / Production House"
+                  class="w-full px-4 py-3 rounded-xl bg-inkgreen-950/90 border gold-hairline text-wood-100 placeholder-wood-400/50 text-sm focus:outline-none focus:border-champagne-400 transition-colors" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label class="block text-xs tracking-editorial uppercase text-wood-200 mb-2" data-i18n="form_contact">
+                  Email or Direct Phone *
+                </label>
+                <input type="text" id="senderContact" required
+                  placeholder="name@company.com / +852 ..."
+                  class="w-full px-4 py-3 rounded-xl bg-inkgreen-950/90 border gold-hairline text-wood-100 placeholder-wood-400/50 text-sm focus:outline-none focus:border-champagne-400 transition-colors" />
+              </div>
+
+              <div>
+                <label class="block text-xs tracking-editorial uppercase text-wood-200 mb-2" data-i18n="form_role">
+                  Role / Collaboration Inquiry
+                </label>
+                <select id="inquiryRole"
+                  class="w-full px-4 py-3 rounded-xl bg-inkgreen-950/90 border gold-hairline text-wood-100 text-sm focus:outline-none focus:border-champagne-400 transition-colors">
+                  <option value="Senior Live Event Producer">01. Senior Live Event Producer</option>
+                  <option value="Show Caller">02. Show Caller</option>
+                  <option value="Production Manager">03. Production Manager</option>
+                  <option value="Show Director / Advisory">Show Direction / Executive Advisory</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs tracking-editorial uppercase text-wood-200 mb-2" data-i18n="form_message">
+                Project Brief / Dates &amp; Venue *
+              </label>
+              <textarea id="senderMessage" rows="4" required
+                placeholder="Briefly describe the engagement, target dates, venue, and required role..."
+                class="w-full px-4 py-3 rounded-xl bg-inkgreen-950/90 border gold-hairline text-wood-100 placeholder-wood-400/50 text-sm focus:outline-none focus:border-champagne-400 transition-colors"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+              <span class="text-[11px] text-wood-400" data-i18n="form_privacy">
+                * All inquiries and engagement details are held in strict confidence.
+              </span>
+              <button type="submit"
+                class="px-8 py-3.5 rounded-full bg-champagne-500 hover:bg-champagne-400 text-inkgreen-950 font-medium text-xs tracking-luxury uppercase transition-all shadow-lg shadow-black/30">
+                <span data-i18n="form_submit">Send Message</span>
+              </button>
+            </div>
+
+            <!-- Custom Confirmation Message Box -->
+            <div id="formFeedback" class="hidden rounded-xl border gold-hairline-strong bg-inkgreen-950 p-4 text-sm text-wood-100 flex items-center justify-between">
+              <div class="flex items-center space-x-3">
+                <i class="fa-solid fa-circle-check text-champagne-400"></i>
+                <span id="formFeedbackText">Thank you for your message! Vicky Cho has received your details and will respond personally within 24 hours.</span>
+              </div>
+              <button type="button" onclick="document.getElementById('formFeedback').classList.add('hidden')" class="text-wood-400 hover:text-wood-100 text-xs">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="py-10 bg-inkgreen-950 border-t gold-hairline text-center">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-wood-400">
+      <div class="font-serif tracking-luxury text-wood-200 uppercase">
+        VICKY CHO · SHOW &amp; EVENT DIRECTION
+      </div>
+      <div data-i18n="footer_rights">
+        ©️ 2027 Vicky Cho. All Rights Reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== VIDEO LIGHTBOX MODAL (YOUTUBE IFRAME) ==================== -->
+  <div id="mediaModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6">
+    <div class="relative w-full max-w-4xl rounded-2xl border gold-hairline-strong bg-inkgreen-950 overflow-hidden shadow-2xl animate-fade-up">
+      <div class="flex items-center justify-between px-6 py-4 border-b gold-hairline">
+        <div>
+          <span class="text-[10px] tracking-[0.25em] text-champagne-400 uppercase block" id="modalTag">VIDEO &amp; MEDIA ARCHIVE</span>
+          <h3 class="font-serif text-xl sm:text-2xl text-wood-100" id="modalTitle">Project Visual Reference</h3>
+        </div>
+        <button onclick="closeMediaModal()" class="w-9 h-9 rounded-full border gold-hairline text-wood-200 hover:text-champagne-400 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-6">
+        <div id="modalPlayerWrapper" class="aspect-video w-full rounded-xl overflow-hidden border gold-hairline bg-inkgreen-900 relative">
+          <!-- YouTube iframe is injected dynamically by openMediaModal() -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT: DATA, BILINGUAL ENGINE & INTERACTIVITY ==================== -->
+  <script>
+    // Current language state ('en' by default, toggleable to 'zh')
+    let currentLang = 'en';
+    let currentRole = 'producer';
+    let currentDomain = 'luxury';
+
+    const SIGNATURE_SHOWREEL_URL = 'https://www.youtube.com/embed/3EJ8iOpSJbs?si=e9SUUmMUxy_qYupm';
+
+    // Extract YouTube video ID from embed URL for thumbnail preview
+    function getYouTubeId(url) {
+      try {
+        const match = String(url).match(/\/embed\/([^?&]+)/);
+        return match ? match[1] : '';
+      } catch (err) {
+        return '';
+      }
+    }
+
+    function getYouTubeThumb(url) {
+      const id = getYouTubeId(url);
+      return id
+        ? `https://img.youtube.com/vi/${id}/hqdefault.jpg`
+        : 'https://placehold.co/800x520/122620/DFCBB2?text=VIDEO+ARCHIVE';
+    }
+
+    // Static UI Translations
+    const i18n = {
+      zh: {
+        nav_about: '個人簡介',
+        nav_pillars: '三大核心職位',
+        nav_role_ref: '職位實績專頁',
+        nav_domains: '四大核心領域',
+        nav_cap: '延伸專業',
+        nav_contact: '預約洽談',
+        hero_kicker: '香港 · 上海 · 國際級現場演出製作與總控',
+        hero_subtitle: '二十年國際級大型演出製作與現場總控美學——專注高商業價值項目交付',
+        hero_role1_sub: '資深現場活動製作人 · 策劃至現場全案交付',
+        hero_role2_sub: '現場演出總控 · 秒級 Cue 點與多維度舞台調度',
+        hero_role3_sub: '製作總監 · 工程結構、跨國物流與現場安全統籌',
+        hero_caption_tag: 'SIGNATURE PRODUCTION SHOWREEL',
+        btn_showreel: '觀看精選 Showreel',
+        about_badge: 'CHIEF PRODUCER & FOUNDER OF OOBE',
+        about_headline: '以劇院級精密工藝，駕馭國際奢華品牌與萬人盛典',
+        about_desc: 'Vicky Cho 畢業於香港演藝學院（HKAPA）舞台及製作藝術學院（主修舞台及技術管理），擁有逾 20 年大型演出、國際時裝騷、奢華品牌盛典及萬人音樂節的個人實戰領導經驗。身為 Out Of Box Experience (OOBE) 創辦人暨首席製作人，她亦擔任香港演藝學院兼任講師，並持有香港煙火及特別效果技術員執照。',
+        stat_years: '年大型製作經驗',
+        stat_hkapa: '演藝學院榮譽畢業暨講師',
+        stat_oobe: '創辦人暨首席製作人',
+        pillars_kicker: 'CORE COMMERCIAL POSITIONING',
+        pillars_title: '三大高商業價值核心職位',
+        pillars_subtitle: '聚焦 Vicky Cho 最具商業價值的三大核心專業角色，為頂級品牌、娛樂集團與大型機構提供精準、可靠的個人主導交付。',
+        role1_tag: 'END-TO-END DELIVERY',
+        role1_cn: '資深現場活動製作人',
+        role1_desc: '親自從前期創意策劃、預算與品牌策略對接、客戶高層溝通，到跨部門團隊整合與最終現場交付，全面掌舵整體演出與活動的商業價值與藝術高度。',
+        role2_tag: 'LIVE SHOW CONTROL',
+        role2_cn: '現場演出總控 / Cue 場總監',
+        role2_desc: '精準掌控演出每一秒的節奏與現場 Cue 點，於控制台實時協調舞台機關、音響、燈光、多屏影像、煙火特效與表演團隊，確保零誤差高張力呈現。',
+        role3_tag: 'TECHNICAL & LOGISTICS',
+        role3_cn: '製作總監 / 技術統籌經理',
+        role3_desc: '統籌嚴密的進撤場製作時間表、工程結構安全審批、技術團隊調度、跨國供應商管理及高難度現場執行（含吊掛機械、直升機與牌照申報）。',
+        scope_label: '適用項目範疇：',
+        role1_scope: '演唱會 · 國際奢侈品牌活動 · 大型節慶 · 企業高峰盛典',
+        role2_scope: '大型現場演出 · 頒獎典禮 · 全球直播活動 · 大型品牌發布會',
+        role3_scope: '戶外大型節慶 · 跨城巡迴演出 · 場館大型搭建 · 沉浸式品牌體驗',
+        btn_view_role_cases: '查看相關職位實績',
+        roleref_kicker: 'ROLE-SPECIFIC JOB REFERENCES',
+        roleref_title: '三大核心職位 · 獨立實績專頁',
+        roleref_subtitle: '切換不同核心職位視角，檢視 Vicky Cho 在各個大型商業項目中的個人職責分工、現場執行照片及動態影像紀錄。',
+        domains_kicker: 'CURATED PORTFOLIO BY SECTOR',
+        domains_title: '四大核心工作範疇詳錄',
+        domains_desc: '涵蓋國際奢華品牌盛典、千人跨廳晚宴、萬人戶外音樂節及高規格國際商業峰會，每個類別均配備完整製作流程與現場影像存檔。',
+        dom1_sub: '奢華品牌大秀與高珠體驗',
+        dom2_sub: '大型企業週年晚宴與頒獎典禮',
+        dom3_sub: '演唱會、大型戶外音樂節與特效大秀',
+        dom4_sub: '國際商業峰會、醫學年會與轉場製作',
+        cap_kicker: 'ADDITIONAL CAPABILITIES & HERITAGE',
+        cap_title: '延伸專業職能與舞台底蘊',
+        cap_desc: '除了三大核心商業主導職位外，Vicky 亦具備深厚的舞台基層與藝術執導資歷，能夠在大型複合製作中無縫補位並精準理解各崗位語言。',
+        cap_director: '演出導演：負責節目敘事結構、舞台視覺美學、多媒體影像腳本、燈光氛圍與表演編排的整體藝術把關（如 LeSports 開幕 270 度沉浸式數位體育館大秀）。',
+        cap_sm: '舞台監督：香港演藝學院科班出身，精通劇院與大型演唱會後台運作、藝人與 VIP 動線管理、道具換景及緊急應變機制。',
+        cap_fm: '現場樓面總監：負責高端晚宴、紅地毯及多廳聯動現場（如周大福 220 席跨廳晚宴）的前場禮賓、上菜節奏與現場秩序精準協調。',
+        cap_sfx_title: 'Licensed SFX & HKAPA Lecturer',
+        cap_sfx: '香港持牌煙火及特別效果技術員（曾參與《幻彩詠香江》、美酒佳餚巡禮煙火）；2017 年至今任香港演藝學院《活動管理導論》兼任講師。',
+        contact_kicker: 'DIRECT ENGAGEMENT & COLLABORATION',
+        contact_title: '與 Vicky Cho 聯繫',
+        contact_subtitle: '如有意聘用及商量合作機會，請與 Vicky Cho 聯繫。請留下您的聯絡資料與項目簡述，Vicky 將親自與您對接。',
+        contact_agency_lbl: '個人身份與背景',
+        contact_email_lbl: '商務電郵',
+        contact_phone_lbl: '直線',
+        contact_loc_lbl: '服務據點',
+        contact_loc_val: '加拿大各省· 美國 · 香港 · 澳門 · 上海及大灣區 · 全球巡迴專案',
+        form_name: '您的姓名 / Name *',
+        form_company: '公司 / 品牌名稱 / Company',
+        form_contact: '聯絡電話或電郵 / Email or Phone *',
+        form_role: '諮詢職位或合作範疇 / Role Inquiry',
+        form_message: '項目信息 / 活動日期與地點 / Project Details *',
+        form_privacy: '* 所有商業項目及合作諮詢均嚴格保密。',
+        form_submit: '發送聯繫信息',
+        footer_rights: '©️ 2027 Vicky Cho. All Rights Reserved.'
+      },
+      en: {
+        nav_about: 'Profile',
+        nav_pillars: 'Core Roles',
+        nav_role_ref: 'Role References',
+        nav_domains: '4 Core Sectors',
+        nav_cap: 'Capabilities',
+        nav_contact: 'Inquire',
+        hero_kicker: 'HONG KONG · SHANGHAI · INTERNATIONAL LIVE PRODUCTION',
+        hero_subtitle: 'Two Decades of Couture Show Direction & Live Production Mastery — Focused on High-Value Commercial Delivery',
+        hero_role1_sub: 'End-to-End Event Architecture & Client Delivery',
+        hero_role2_sub: 'Precision Live Cueing & Multi-Departmental Control',
+        hero_role3_sub: 'Technical Engineering, Logistics & Onsite Execution',
+        hero_caption_tag: 'SIGNATURE PRODUCTION SHOWREEL',
+        btn_showreel: 'Watch Showreel',
+        about_badge: 'CHIEF PRODUCER & FOUNDER OF OOBE',
+        about_headline: 'Theatrical Precision Meets Global Luxury & Mega-Scale Spectacles',
+        about_desc: 'An honours graduate of The Hong Kong Academy for Performing Arts (HKAPA) majoring in Stage & Technical Management, Vicky Cho brings over 20 years of personal hands-on leadership across luxury fashion shows, mega-festivals, and international summits. As Founder & Chief Producer of Out Of Box Experience (OOBE), she also serves as a Part-Time Lecturer at HKAPA and holds a Hong Kong Special Effects & Pyrotechnics Operator license.',
+        stat_years: 'Years Live Mastery',
+        stat_hkapa: 'Honours Alumni & Lecturer',
+        stat_oobe: 'Founder & Chief Producer',
+        pillars_kicker: 'CORE COMMERCIAL POSITIONING',
+        pillars_title: 'Three High-Value Commercial Roles',
+        pillars_subtitle: 'Positioning Vicky Cho’s individual expertise around the three highest-value commercial mandates required by luxury maisons, entertainment groups, and global enterprises.',
+        role1_tag: 'END-TO-END DELIVERY',
+        role1_cn: 'Concept to Final Onsite Delivery',
+        role1_desc: 'Personally leading productions from initial creative conceptualization, budget governance, and executive client liaison through cross-functional integration and flawless final delivery.',
+        role2_tag: 'LIVE SHOW CONTROL',
+        role2_cn: 'Real-Time Cueing & Stage Orchestration',
+        role2_desc: 'Commanding the live show deck—synchronizing stage automation, audio, lighting, LED visuals, pyrotechnics, and performers with split-second precision.',
+        role3_tag: 'TECHNICAL & LOGISTICS',
+        role3_cn: 'Schedules, Vendors & Technical Execution',
+        role3_desc: 'Orchestrating master build/dismantle schedules, structural rigging approvals, technical crews, cross-border vendors, and high-complexity onsite execution.',
+        scope_label: 'Key Applications:',
+        role1_scope: 'Concerts · Luxury Brand Activations · Festivals · Corporate Galas',
+        role2_scope: 'Live Shows · Award Ceremonies · Global Broadcasts · Flagship Launches',
+        role3_scope: 'Mega Festivals · Touring Productions · Arena Builds · Brand Experiences',
+        btn_view_role_cases: 'Explore Role References',
+        roleref_kicker: 'ROLE-SPECIFIC JOB REFERENCES',
+        roleref_title: 'Dedicated Job Reference Portfolios',
+        roleref_subtitle: 'Switch between the three commercial roles to inspect Vicky Cho’s individual scope of responsibilities, onsite photography, and video archives.',
+        domains_kicker: 'CURATED PORTFOLIO BY SECTOR',
+        domains_title: 'Four Core Work Domains in Detail',
+        domains_desc: 'A detailed breakdown of Vicky Cho’s track record across Luxury Branding Events, Gala Dinners, Live Concerts & Festivals, and International Conferences.',
+        dom1_sub: 'Haute Couture Runways & High Jewelry VIP',
+        dom2_sub: 'Multi-Hall Banquets & Award Ceremonies',
+        dom3_sub: 'Mega Music Festivals & SFX Spectaculars',
+        dom4_sub: 'Global Summits & Rapid Scene-Change Forums',
+        cap_kicker: 'ADDITIONAL CAPABILITIES & HERITAGE',
+        cap_title: 'Supporting Roles & Theatrical Heritage',
+        cap_desc: 'Backed by Vicky’s hands-on mastery in Show Direction, Stage Management, and Floor Management, ensuring seamless leadership across every tier of production.',
+        cap_director: 'Show Director: Crafting narrative arcs, visual dramaturgy, multimedia scripts, lighting moods, and choreography (e.g., LeSports 270° Digital Stadium Opening).',
+        cap_sm: 'Stage Manager: HKAPA-trained command of backstage operations, artist & VIP flow, rapid scenic shifts, and live contingency protocols.',
+        cap_fm: 'Floor Manager: Precision front-of-house orchestration for VIP red carpets, gala service pacing, and multi-hall synchronization (e.g., Chow Tai Fook 220-table gala).',
+        cap_sfx_title: 'Licensed SFX & HKAPA Lecturer',
+        cap_sfx: 'Licensed Hong Kong Pyrotechnics & Special Effects Operator ("A Symphony of Lights", Wine & Dine Festival); Part-Time Lecturer at HKAPA since 2017.',
+        contact_kicker: 'DIRECT ENGAGEMENT & COLLABORATION',
+        contact_title: 'Connect with<br /><span class="whitespace-nowrap">Vicky Cho</span>',
+        contact_subtitle: 'For direct hiring, freelance commissions, or collaboration opportunities, please contact Vicky Cho. Leave your contact details and brief below for a personal response.',
+        contact_agency_lbl: 'Principal & Founder',
+        contact_email_lbl: 'Direct Email',
+        contact_phone_lbl: 'Direct',
+        contact_loc_lbl: 'Availability & Hubs',
+        contact_loc_val: 'Canada (all provinces) · USA · Hong Kong · Macau · Shanghai & GBA · International Touring',
+        form_name: 'Your Name *',
+        form_company: 'Company / Maison',
+        form_contact: 'Email or Direct Phone *',
+        form_role: 'Role / Collaboration Inquiry',
+        form_message: 'Project Brief / Dates & Venue *',
+        form_privacy: '* All inquiries and engagement details are held in strict confidence.',
+        form_submit: 'Send Message',
+        footer_rights: '©️ 2027 Vicky Cho. All Rights Reserved.'
+      }
+    };
+
+    // Data for Section 2: Three Dedicated Core Role Job References (YouTube embed URLs in img field)
+    const roleReferencesData = {
+      producer: {
+        title: 'Senior Live Event Producer',
+        subtitleZh: '資深現場活動製作人 — 從概念策劃、品牌策略溝通到最終現場全案交付',
+        subtitleEn: 'End-to-End Creative Conception, Client Liaison & Executive Show Delivery',
+        summaryZh: '作為品牌與製作團隊之間的最高決策樞紐，Vicky 負責解讀品牌 DNA、制定預算與製作策略、統籌跨國創意與技術團隊，確保每場活動在商業影響力與藝術質感上達到國際頂級標準。',
+        summaryEn: 'Acting as the executive bridge between luxury clients and multidisciplinary crews, Vicky translates brand DNA into commercial reality—governing budgets, creative direction, and flawless final delivery.',
+        deliverablesZh: [
+          '品牌策略解讀與創意概念提案 (Brief & Concept Creation)',
+          '高層客戶對接、預算編製與成本精準控制 (Budgeting & Cost Control)',
+          '多舞台節目內容規劃與藝人／表演團隊統籌 (Program & Talent Curation)',
+          '跨領域供應商整合與最終現場全案交付 (Turnkey Onsite Delivery)'
+        ],
+        deliverablesEn: [
+          'Brand DNA Analysis & Creative Concept Architecture',
+          'Executive Client Liaison, Budgeting & Cost Governance',
+          'Multi-Stage Programming & Headline Talent Curation',
+          'Vendor Integration & Final Turnkey Onsite Delivery'
+        ],
+        cases: [
+          {
+            client: 'MIU MIU · Spring/Summer & Fall Fashion Show',
+            venueZh: '上海柏悅酒店 (Park Hyatt Shanghai · 108 層全棟改造)',
+            venueEn: 'Park Hyatt Shanghai (Full 108-Floor Building Takeover)',
+            descZh: '客戶包下整棟上海柏悅酒店一個月，Vicky 擔任全案總負責，從概念草圖、108 個樓層逐層場勘、霓虹視覺設計到進撤場與時裝大秀執行，僅用 1 個月極限週期圓滿交付。',
+            descEn: 'Full-building 1-month takeover of Park Hyatt Shanghai. Led every phase from initial sketches and 108-level site inspections to neon installations and runway delivery within an ultra-tight 1-month turnaround.',
+            img: 'https://www.youtube.com/embed/sc1soz-1lQ8?si=-gD47pTJ7NGAFrd5',
+            hasVideo: true
+          },
+          {
+            client: 'HKT 西九音樂節 POPFEST · West Kowloon Cultural District',
+            venueZh: '香港西九文化區 Wonderland 及 6 大演出場地',
+            venueEn: 'West Kowloon Cultural District (6 Venues · 17 Concerts)',
+            descZh: '擔任 Chief Producer，統籌橫跨 3 天、共 17 場演唱會及 6 個不同場地的音樂節目編排，每日接待逾 6,600 名觀眾，並親自坐鎮主舞台指揮 3 日全程演出。',
+            descEn: 'Served as Chief Producer curating 17 concerts across 6 venues over 3 days (6,600+ daily attendees), directly commanding main-stage program delivery.',
+            img: 'https://www.youtube.com/embed/prhBps8csQ4?si=olYAI4i4wcM05iMP',
+            hasVideo: true
+          },
+          {
+            client: 'CARTIER · Women of Style High Jewelry Gala',
+            venueZh: '上海歷史建築地標 (Shanghai)',
+            venueEn: 'Iconic Heritage Venue, Shanghai',
+            descZh: '為法國殿堂級珠寶品牌卡地亞打造高珠時裝晚宴，統籌紅地毯迎賓建築立面投影、室內圓形升降舞台與高珠模特大秀的完整品牌體驗。',
+            descEn: 'Produced an ultra-exclusive high jewelry runway & gala dinner, orchestrating architectural facade projections, red carpet arrival, and central rotating stage choreography.',
+            img: 'https://www.youtube.com/embed/xZwZv9x5WWM?si=ytZGj-yWHau4qeEb',
+            hasVideo: true
+          }
+        ]
+      },
+      showcaller: {
+        title: 'Show Caller',
+        subtitleZh: '現場演出總控 — 精準管理演出流程、秒級 Cue 點與多維度舞台技術調度',
+        subtitleEn: 'Live Show Deck Command — Split-Second Cueing & Multi-System Synchronization',
+        summaryZh: '憑藉香港演藝學院舞台管理科班功底與持牌煙火特效資歷，Vicky 在高壓直播與大型現場中擔任「大腦中樞」，透過對講系統精準下達燈光、音響、LED 影像、吊掛機械與煙火 Cue 點。',
+        summaryEn: 'Armed with HKAPA stage management rigor and licensed pyrotechnic expertise, Vicky serves as the live nervous system on comms—calling lighting, audio, LED, automation, and SFX cues in real time.',
+        deliverablesZh: [
+          '總控台即時 Cue 場指揮 (Live Comms Cueing: Audio / Lighting / Video / SFX)',
+          '多場館同步訊號與跨廳互動流程控管 (Multi-Venue Synchronized Rundown)',
+          '空中機械、直升機航線與煙火秒級安全觸發 (Aviation & Pyro Cue Synchronization)',
+          '現場突發狀況應變與直播時間軸精準鎖定 (Live Broadcast Timing & Contingency)'
+        ],
+        deliverablesEn: [
+          'Real-Time Comms Calling (Audio, Lighting, LED, Automation & SFX)',
+          'Multi-Hall Synchronized Signal & Interactive Program Control',
+          'Precision Cueing for Aerial Rigging, Helicopter & Pyrotechnics',
+          'Live Broadcast Clock Locking & Instant Contingency Execution'
+        ],
+        cases: [
+          {
+            client: 'INFINITI Q50 · Hong Kong Waterfront Launch',
+            venueZh: '香港維港海濱貨櫃舞台 (Victoria Harbour Waterfront)',
+            venueEn: 'Victoria Harbour Container Arena, Hong Kong',
+            descZh: '高難度海陸空特技發布會：現場實時 Cue 動真實直升機吊掛新車飛越維港降落，並與地面特技車隊漂移、貨櫃火焰煙火特效及燈光音樂分秒不差同步。',
+            descEn: 'High-stakes air-land-sea launch: called live cues synchronizing a helicopter airlifting the vehicle over Victoria Harbour with stunt drivers, container pyrotechnics, and lighting.',
+            img: 'https://www.youtube.com/embed/31P5gRge4ns?si=RPG_LOCS-4sYJNwk',
+            hasVideo: true
+          },
+          {
+            client: '周大福 CHOW TAI FOOK · 95週年大型晚宴 2024',
+            venueZh: '香港會議展覽中心大會堂及兩大展覽廳 (HKCEC)',
+            venueEn: 'Grand Hall & 2 Exhibition Halls, HKCEC',
+            descZh: '打通會展中心三個獨立場館（大會堂 120 席 + 兩展覽廳 100 席，共 220 席），擔任總控指揮三廳並行且在關鍵時刻即時聯動互動的視聽與演出流程。',
+            descEn: 'Linked technical signals across 3 separate HKCEC halls (220 banquet tables total), calling parallel synchronized programs designed to interact live at pivotal show moments.',
+            img: 'https://www.youtube.com/embed/2p4vX9NgM8M?si=7q3ngn1eDjfjcdT2',
+            hasVideo: true
+          },
+          {
+            client: '香港美酒佳餚巡禮 & LeSports 開幕盛典',
+            venueZh: '中環海濱活動空間 / 270度沉浸式數位場館',
+            venueEn: 'Central Harbourfront / 270° Curved LED Stadium',
+            descZh: '現場精準觸發大型海濱高空煙火序列，以及 LeSports 開幕儀式中 270 度弧形巨幕、地屏 LED 與空中數控吊掛（Cyber Hoisting）的開幕大秀。',
+            descEn: 'Executed live firing sequences for harbourfront pyrotechnics and LeSports’ 270-degree curved LED stadium with cyber-hoisting opening choreography.',
+            img: 'https://www.youtube.com/embed/nQwVZ-LTwG4?si=Wc1SY74OPVrEhWrY',
+            hasVideo: true
+          }
+        ]
+      },
+      pm: {
+        title: 'Production Manager',
+        subtitleZh: '製作總監 — 統籌製作時間表、高難度工程結構、跨國供應商與現場安全執行',
+        subtitleEn: 'Technical Architecture — Master Schedules, Structural Engineering & Vendor Governance',
+        summaryZh: '專精於結構極具挑戰性的大型搭建與緊迫轉場工程。從承重超過一噸的懸吊藝術裝置、商場中庭氣球降落系統，到跨國巡迴展覽，確保每一項工程合規、安全且如期交付。',
+        summaryEn: 'Specializing in structurally demanding builds and rapid turnarounds—from 1-ton suspended watchmaking sculptures and atrium drop rigs to multi-city European medical tours.',
+        deliverablesZh: [
+          '總體進撤場時間表與極限轉場排程 (Master Schedule & Rapid Turnaround)',
+          '重型吊掛結構、臨時建築牌照與政府部門審批 (Structural Rigging & Gov Licensing)',
+          '工廠製作監造、跨國物流與本地技術團隊培訓 (Fabrication & Global Logistics)',
+          '全天候風險評估、惡劣天氣預案與現場安全管理 (Risk, Weather & Safety Control)'
+        ],
+        deliverablesEn: [
+          'Master Move-In/Out Schedules & Rapid Scene-Change Engineering',
+          'Heavy Rigging Calculations, Temporary Structure Permits & Gov Liaison',
+          'Factory Fabrication QC, Cross-Border Logistics & Crew Training',
+          'Comprehensive Risk Assessment, Weather & Onsite Safety Governance'
+        ],
+        cases: [
+          {
+            client: 'MONTBLANC · Watches & Wonders 鐘錶與奇蹟展館',
+            venueZh: '香港會議展覽中心 (HKCEC)',
+            venueEn: 'Hong Kong Convention & Exhibition Centre',
+            descZh: '成功克服超過 1 噸重的萬寶龍 27 環巨型擺輪天花裝置在臨時結構上的懸吊難題，精準計算淨空高度與燈光美感，確保賓客於下方製錶師工作台體驗時兼具絕對安全與奢華氛圍。',
+            descEn: 'Engineered the suspension of a >1-ton 27-ring giant balance wheel ceiling centerpiece on temporary structures, balancing strict headroom safety with luxury watchmaker table ergonomics.',
+            img: 'https://www.youtube.com/embed/Houjlt6p2xE?si=qDLUTbsknEGOfxhA',
+            hasVideo: true
+          },
+          {
+            client: 'CHARLOTTE TILBURY · 商場中庭裝置 & 澳門無人機發布',
+            venueZh: '香港希慎廣場中庭 / 澳門雅辰酒店戶外',
+            venueEn: 'Hysan Place Atrium HK / YOHO Treasure Island Macau',
+            descZh: '負責希慎廣場中庭大型結構搭建、臨時建築牌照及高空氣球降落系統（Balloon Drop System）安全審批；並統籌澳門首發無人機編隊表演技術對接。',
+            descEn: 'Managed Hysan Place atrium structural builds, temporary structure licensing, and overhead balloon-drop engineering; coordinated drone fleet integration for Macau’s Asia launch.',
+            img: 'https://www.youtube.com/embed/6SBCkatZXIY?si=SgRgZsKPewbFc6Vw',
+            hasVideo: true
+          },
+          {
+            client: 'MEAD JOHNSON · ESPGHAN 義大利跨城巡迴醫學展',
+            venueZh: '義大利多個城市巡迴展館 (Italy Multi-City Tour)',
+            venueEn: 'Multi-City Exhibition & Gala Tour across Italy',
+            descZh: '駐地義大利一個月，帶領不諳英語的當地工程團隊完成每日不同城市的背靠背（Back-to-Back）全球標準展位搭建與晚宴技術交付，展現極致跨文化專案管理能力。',
+            descEn: 'Led a month-long back-to-back exhibition and gala tour across multiple Italian towns, training and directing a non-English-speaking local crew from build to flawless execution.',
+            img: 'https://www.youtube.com/embed/hTK1CHiJnx0?si=kNURbdVV-yGxW26T',
+            hasVideo: true
+          }
+        ]
+      }
+    };
+
+    // Data for Section 3: Four Core Work Domains (YouTube embed URLs in img field)
+    const domainsData = {
+      luxury: {
+        number: '01',
+        title: 'Luxury Branding Event',
+        subtitleZh: '國際奢華品牌大秀、高級珠寶腕錶展與 VIP 沉浸式體驗',
+        subtitleEn: 'Haute Couture Runways, High Jewelry Exhibitions & Bespoke VIP Experiences',
+        overviewZh: '深諳 Chanel、Miu Miu、Dior、Cartier、IWC、Montblanc、Roger Dubuis、Hennessy 等頂級品牌的工藝美學與極致細節要求。從品牌 DNA 研究、工廠特製工藝監造、VIP 動線私密保護到多感官燈光音響營造，打造無可挑剔的品牌聖殿。',
+        overviewEn: 'Fluent in the aesthetic codes of Chanel, Miu Miu, Dior, Cartier, IWC, Montblanc, Roger Dubuis, and Hennessy. From bespoke factory fabrication and VIP privacy protocols to multisensorial scenography.',
+        pillars: [
+          {
+            headZh: '品牌概念與工藝轉化',
+            headEn: 'Brand Code & Craftsmanship Translation',
+            itemsZh: ['深入解讀總部設計規範與產品故事', '定制級展覽展櫃、花卉雕塑與燈光色彩校準', '多媒體互動投影與 3D 模擬預演 (3D Simulation)'],
+            itemsEn: ['HQ design guideline & product storytelling translation', 'Bespoke vitrines, floral sculptures & lighting calibration', 'Interactive table mapping & 3D pre-visualization']
+          },
+          {
+            headZh: '頂級製作與場館改造',
+            headEn: 'Architectural Builds & Venue Transformation',
+            itemsZh: ['地標建築全棟品牌化改造（如上海柏悅 Miu Miu）', '重型懸吊藝術結構與商場中庭牌照審批', '全球鐘錶與奇蹟 (Watches & Wonders) 展館搭建'],
+            itemsEn: ['Full landmark hotel takeovers (Miu Miu Park Hyatt)', 'Heavy overhead rigging & mall atrium licensing', 'Watches & Wonders global exhibition pavilion builds']
+          },
+          {
+            headZh: 'VIP 禮賓與私密秀場控管',
+            headEn: 'VIP Protocol & Runway Show Control',
+            itemsZh: ['國際巨星、皇室及頂級藏家專屬動線與安保', '時裝大秀音樂、燈光與模特出場秒級 Cue 控', '媒體預覽日與私人品鑑晚宴無縫銜接'],
+            itemsEn: ['Celebrity, royal & VIC private routing and security', 'Runway music, lighting & model pacing cue control', 'Seamless transition from press preview to private dinner']
+          }
+        ],
+        projects: [
+          { name: 'Luxury Branding Event — Signature Production Showreel', tag: 'Signature Showreel', img: 'https://www.youtube.com/embed/1_8UxkrHNl8?si=NEIU8ffRwPrfw0kI' },
+          { name: 'IWC & Roger Dubuis Watches & Wonders', tag: 'Luxury Watch Pavilion', img: 'https://www.youtube.com/embed/y-o2HwajO1g?si=R5gnQ_lL3s-uWDS0' },
+          { name: 'Miss Dior IFC & Hennessy X.O Collection 6', tag: 'Multisensorial VIP', img: 'https://www.youtube.com/embed/_fcpvidi3G0?si=k5Zy1llGYjoX7nms' }
+        ]
+      },
+      gala: {
+        number: '02',
+        title: 'Gala Dinner & Annual Dinner Event',
+        subtitleZh: '千人跨廳企業週年晚宴、品牌慶典與大型頒獎典禮',
+        subtitleEn: 'Multi-Hall Corporate Galas, Milestone Celebrations & Award Ceremonies',
+        overviewZh: '擅長駕馭數百席至數千人規模的大型企業晚宴與頒獎典禮。無論是跨展覽廳實時視聽訊號聯動、AR 機械人互動創新環節，抑或結合高級餐飲上菜節奏的舞台大秀，皆能讓每位賓客獲得沉浸式尊榮體驗。',
+        overviewEn: 'Mastery over large-scale galas seating hundreds of banquet tables. From multi-hall synchronized AV signals and interactive robotics to choreographed dining reveals.',
+        pillars: [
+          {
+            headZh: '跨廳視聽聯動與舞台設計',
+            headEn: 'Multi-Hall Sync & Stage Scenography',
+            itemsZh: ['多場館光纖視聽訊號同步與即時互動連線', '大型 LED 沉浸式弧形舞台與燈光矩陣設計', '頒獎典禮獎項流程、得獎者動線與音樂 Cue 控'],
+            itemsEn: ['Multi-hall fiber AV synchronization & live interactivity', 'Panoramic LED stage sets & architectural lighting', 'Award ceremony winner routing & walk-up cueing']
+          },
+          {
+            headZh: '創新科技與娛樂節目編排',
+            headEn: 'Innovative Tech & Entertainment Curation',
+            itemsZh: ['AR 互動機械人舞蹈與賓客智能對話編排（如 Pernod Ricard 50 台機械人盛典）', '明星嘉賓演唱會級音響與演出統籌', '開幕啟動儀式（數控吊掛 Cyber Hoisting / 特效）'],
+            itemsEn: ['AR interactive robotics choreography (Pernod Ricard 50-robot gala)', 'Concert-grade audio & headline artist production', 'Signature kick-off ceremonies (Cyber Hoisting & SFX)']
+          },
+          {
+            headZh: '宴會流程與前場精準協作',
+            headEn: 'Banquet Pacing & Floor Orchestration',
+            itemsZh: ['與五星級酒店及會展餐飲團隊對接上菜節奏', '主家席 VIP 禮賓接待與祝酒儀式精準控時', '抽獎系統、即時互動投票與直播畫面切換'],
+            itemsEn: ['5-star culinary service & show pacing synchronization', 'VIP head-table protocol & toasting ceremony timing', 'Live lucky draw systems & multi-camera IMAG switching']
+          }
+        ],
+        projects: [
+          { name: 'Gala Dinner & Annual Dinner — Signature Production Showreel', tag: 'Signature Showreel', img: 'https://www.youtube.com/embed/ZEkfCfurzZk?si=VNzwN4rqQ0h94tQP' },
+          { name: 'Pernod Ricard China L.E.E Robotic Gala', tag: '50 AR Robots · Show Control', img: 'https://www.youtube.com/embed/luQ5OfYfH_8?si=8BTLuypG1CAvxYnw' },
+          { name: 'Mercedes-Benz Family Gala Dinner', tag: 'Theatrical Dining & Show', img: 'https://www.youtube.com/embed/L4A_IMzu4uE?si=W_EHLOq7xp7dJd0u' },
+          { name: 'LeSports TV Channel Opening Gala', tag: '270° Digital Stadium', img: 'https://www.youtube.com/embed/RSLQ2leTYKk?si=W6jP-KhtuuskoJTc' }
+        ]
+      },
+      concert: {
+        number: '03',
+        title: 'Live Show, Concert & Festival',
+        subtitleZh: '萬人大型音樂節、流行演唱會、海濱煙火盛典與城市級戶外演出',
+        subtitleEn: 'Mega Music Festivals, Headline Concerts, Pyrotechnic Spectaculars & City-Wide Shows',
+        overviewZh: '擁有執掌萬人戶外音樂節（如西九 POPFEST）及健力士世界紀錄大型燈光煙火秀（《幻彩詠香江》）的實戰履歷。精通多舞台同時運作、極端天氣應變、人流安全管理及高規格煙火特效執行。',
+        overviewEn: 'Proven command over multi-stage festivals (West Kowloon POPFEST) and Guinness World Record spectacles ("A Symphony of Lights"). Expert in crowd safety, weather contingencies, and licensed pyrotechnics.',
+        pillars: [
+          {
+            headZh: '多舞台音樂節與演唱會製作',
+            headEn: 'Multi-Stage Festival & Concert Production',
+            itemsZh: ['單日逾 6,600 人次、多達 6 個同步舞台的節目統籌', '藝人排練、試音 (Soundcheck) 與快速換場控管', '演唱會級線陣列音響、燈光秀與視覺 VJ 同步'],
+            itemsEn: ['6,600+ daily capacity across 6 simultaneous stages', 'Artist rehearsals, soundchecks & rapid band changeovers', 'Line-array PA, timecoded lighting & VJ synchronization']
+          },
+          {
+            headZh: '持牌煙火與海陸空特效執行',
+            headEn: 'Licensed Pyrotechnics & Aerial SFX',
+            itemsZh: ['香港持牌煙火及特別效果操作與政府牌照申報', '維港海濱煙火、火焰噴射與高空特技安全設計', '直升機航線協調與大型戶外特技整合'],
+            itemsEn: ['HK Licensed Pyrotechnics & government permit compliance', 'Harbourfront fireworks, flame jets & aerial stunts', 'Helicopter flight-path integration & stunt safety']
+          },
+          {
+            headZh: '大型戶外風險與安全治理',
+            headEn: 'Outdoor Risk & Crowd Safety Governance',
+            itemsZh: ['颱風及惡劣天氣緊急疏散與應變預案', '後台通行證分級管理 (Pass Management) 與安保部署', '大型戶外臨時舞台抗風結構與電力備援系統'],
+            itemsEn: ['Typhoon & inclement weather contingency protocols', 'Tiered backstage accreditation & perimeter security', 'Outdoor stage wind-load engineering & redundant power']
+          }
+        ],
+        projects: [
+          { name: 'Live Show, Concert & Festival — Signature Production Showreel', tag: 'Signature Showreel', img: 'https://www.youtube.com/embed/HPml4bSn0Oc?si=HSjMj5PW402bX0Id' },
+          { name: 'A Symphony of Lights (Guinness Record)', tag: 'Permanent Light & Pyro Show', img: 'https://www.youtube.com/embed/FCN0w9U4Wzk?si=M_3y9uLDfeTnp4Yu' },
+          { name: 'Hennessy Artistry & Awaken Sober Rave', tag: 'Club & Arena Live Shows', img: 'https://www.youtube.com/embed/WevOTAcwTN8?si=6IzYyuqnCFfEXgQJ' }
+        ]
+      },
+      conference: {
+        number: '04',
+        title: 'Conference & Meeting',
+        subtitleZh: '國際商業高峰論壇、全球醫學年會與極限快速轉場會議製作',
+        subtitleEn: 'International Executive Summits, Global Medical Congresses & Rapid-Turnaround Forums',
+        overviewZh: '針對企業峰會與國際會議對「準時、零失誤、多場景高效切換」的嚴苛要求，提供精密的技術支援與現場總控。曾創下兩日峰會期間在同一宴會廳內完成 4 次全場佈景徹底拆裝與彩排的標竿紀錄。',
+        overviewEn: 'Built for executive forums demanding punctuality and rapid spatial transformation—including executing 4 complete full-room scene teardowns, rebuilds, and tech checks within a single 2-day summit.',
+        pillars: [
+          {
+            headZh: '極限快速轉場與空間重塑',
+            headEn: 'Rapid Scene-Change & Spatial Reconfiguration',
+            itemsZh: ['同場地一日內多次會議／晚宴／派對全場拆裝重組', '模組化舞台結構設計以大幅壓縮換場時間', '轉場期間音響、燈光與多語傳譯系統快速校驗'],
+            itemsEn: ['Same-day full-room resets between Summit, Gala & Afterparty', 'Modular stage engineering for ultra-fast turnarounds', 'Rapid audio, lighting & simultaneous interpretation checks']
+          },
+          {
+            headZh: '國際論壇視聽與演講者控管',
+            headEn: 'Summit AV & Keynote Speaker Control',
+            itemsZh: ['主旨演講提詞器 (Teleprompter)、簡報切換與倒數計時', '跨國視像連線、同聲傳譯與多頻道音訊路由', '論壇對談 (Panel Discussion) 燈光與麥克風精準調度'],
+            itemsEn: ['Keynote teleprompters, slide switching & speaker timers', 'Global satellite links & multi-language interpretation', 'Panel discussion mic & broadcast lighting management']
+          },
+          {
+            headZh: '跨國巡迴會展與標準化交付',
+            headEn: 'Global Congress Touring & Standardization',
+            itemsZh: ['符合國際醫學及企業總部合規標準的展會搭建', '跨城市巡迴會議物流、本地團隊培訓與品質統一', '高規格企業領袖接待與分組討論室技術統籌'],
+            itemsEn: ['Global medical & corporate compliance exhibition builds', 'Multi-city congress logistics & local crew training', 'C-suite VIP hospitality & breakout room AV coordination']
+          }
+        ],
+        projects: [
+          { name: 'Conference & Meeting — Signature Production Showreel', tag: 'Signature Showreel', img: 'https://www.youtube.com/embed/hSOqfGbVOqM?si=2Y4u7ozxCjns_co0' },
+          { name: 'Rosewood Summit · Reimagining Rosewood', tag: '4 Full Scene Changes in 2 Days', img: 'https://www.youtube.com/embed/UGuZnHvS8FM?si=V9IMR2JUGPTtSWiJ' },
+          { name: 'Mead Johnson ESPGHAN World Medical Congress', tag: 'Italy 1-Month Touring Congress', img: 'https://www.youtube.com/embed/hTK1CHiJnx0?si=wPGTowOEB3IgSpFN' },
+          { name: 'Hong Kong Ocean Park Corporate & Show Events', tag: 'Theme Park Event Production', img: 'https://www.youtube.com/embed/cXiHQbvlIM4?si=qviWDpNjzWq0VIWz' },
+          { name: 'HKAPA Event Management Masterclasses', tag: 'Academic & Industry Leadership', img: 'https://www.youtube.com/embed/Wr-fTSeOWIE?si=MXFc3n-APT8B75V3' }
+        ]
+      }
+    };
+
+    // Render Role Reference Tab Content
+    function renderRoleReference(roleKey) {
+      const data = roleReferencesData[roleKey];
+      const isZh = currentLang === 'zh';
+      const container = document.getElementById('roleReferenceContent');
+
+      const deliverables = isZh ? data.deliverablesZh : data.deliverablesEn;
+
+      const casesHtml = data.cases.map((item, idx) => {
+        const thumbUrl = getYouTubeThumb(item.img);
+        return `
+        <div class="rounded-2xl border gold-hairline bg-inkgreen-950/80 overflow-hidden editorial-card flex flex-col justify-between">
+          <div>
+            <div class="relative aspect-[16/10] overflow-hidden bg-inkgreen-900">
+              <img src="${thumbUrl}" alt="${item.client}" onerror="this.src='https://placehold.co/800x520/122620/DFCBB2?text=VIDEO+ARCHIVE'" class="w-full h-full object-cover" />
+              <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-inkgreen-950/85 border gold-hairline text-[10px] tracking-widest text-champagne-400 uppercase">
+                CASE 0${idx + 1}
+              </div>
+              <button onclick="openMediaModal('${item.client.replace(/'/g, "\\'")}', '${item.img}')"
+                class="absolute bottom-3 right-3 px-3.5 py-1.5 rounded-full bg-inkgreen-950/90 hover:bg-champagne-500 hover:text-inkgreen-950 border gold-hairline-strong text-wood-100 text-[10px] tracking-wider uppercase flex items-center space-x-1.5 transition-all">
+                <i class="fa-solid fa-play text-[9px]"></i>
+                <span>${isZh ? '現場影片' : 'Video Clip'}</span>
+              </button>
+            </div>
+            <div class="p-6">
+              <h4 class="font-serif text-xl sm:text-2xl text-wood-100 leading-snug">${item.client}</h4>
+              <p class="text-[11px] text-champagne-500 tracking-wider uppercase mt-1.5 mb-3">
+                <i class="fa-solid fa-location-dot mr-1 text-[10px]"></i>
+                ${isZh ? item.venueZh : item.venueEn}
+              </p>
+              <p class="text-xs sm:text-sm text-wood-200 leading-relaxed font-light">
+                ${isZh ? item.descZh : item.descEn}
+              </p>
+            </div>
+          </div>
+        </div>
+      `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="rounded-2xl border gold-hairline bg-inkgreen-900/50 p-6 sm:p-10 mb-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <span class="text-[10px] tracking-[0.28em] uppercase text-champagne-400 block">
+                ${isZh ? 'DEDICATED ROLE PORTFOLIO' : 'DEDICATED ROLE PORTFOLIO'}
+              </span>
+              <h3 class="font-serif text-3xl sm:text-4xl text-wood-100">${data.title}</h3>
+              <p class="text-sm text-champagne-500 font-medium">${isZh ? data.subtitleZh : data.subtitleEn}</p>
+              <p class="text-sm text-wood-200 leading-relaxed font-light pt-2">
+                ${isZh ? data.summaryZh : data.summaryEn}
+              </p>
+            </div>
+            <div class="lg:col-span-5 bg-inkgreen-950/80 rounded-xl border gold-hairline p-6">
+              <h4 class="text-xs tracking-editorial uppercase text-champagne-400 mb-4">
+                ${isZh ? '核心商業交付職責 (Key Deliverables)' : 'Key Commercial Deliverables'}
+              </h4>
+              <ul class="space-y-3 text-xs sm:text-sm text-wood-100 font-light">
+                ${deliverables.map(d => `
+                  <li class="flex items-start space-x-2.5">
+                    <span class="text-champagne-400 mt-0.5">◆</span>
+                    <span>${d}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          ${casesHtml}
+        </div>
+      `;
+    }
+
+    // Render Domain Detail Content
+    function renderDomainDetail(domainKey) {
+      const data = domainsData[domainKey];
+      const isZh = currentLang === 'zh';
+      const container = document.getElementById('domainDetailContainer');
+
+      const pillarsHtml = data.pillars.map((p, i) => `
+        <div class="p-6 rounded-xl border gold-hairline bg-inkgreen-950/75">
+          <span class="text-[10px] tracking-[0.25em] text-champagne-400 block mb-2">PHASE 0${i + 1}</span>
+          <h4 class="font-serif text-xl sm:text-2xl text-wood-100 mb-4">${isZh ? p.headZh : p.headEn}</h4>
+          <ul class="space-y-2.5 text-xs sm:text-sm text-wood-200 font-light">
+            ${(isZh ? p.itemsZh : p.itemsEn).map(li => `
+              <li class="flex items-start space-x-2">
+                <span class="text-champagne-500">·</span>
+                <span>${li}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+      `).join('');
+
+      const projectsHtml = data.projects.map(proj => {
+        const thumbUrl = getYouTubeThumb(proj.img);
+        return `
+        <div class="group rounded-xl border gold-hairline bg-inkgreen-950 overflow-hidden editorial-card">
+          <div class="relative aspect-[3/2] overflow-hidden">
+            <img src="${thumbUrl}" alt="${proj.name}" onerror="this.src='https://placehold.co/600x400/0E1F1A/C5AA8B?text=VIDEO+ARCHIVE'" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-inkgreen-950 via-transparent to-transparent opacity-80"></div>
+            <button onclick="openMediaModal('${proj.name.replace(/'/g, "\\'")}', '${proj.img}')"
+              class="absolute top-3 right-3 w-8 h-8 rounded-full bg-inkgreen-950/85 border gold-hairline text-champagne-400 hover:bg-champagne-500 hover:text-inkgreen-950 flex items-center justify-center transition-all"
+              title="${isZh ? '播放影片' : 'Play Video'}">
+              <i class="fa-solid fa-play text-xs"></i>
+            </button>
+          </div>
+          <div class="p-4">
+            <span class="text-[10px] tracking-[0.2em] uppercase text-champagne-400 block">${proj.tag}</span>
+            <h5 class="font-serif text-lg text-wood-100 mt-1">${proj.name}</h5>
+          </div>
+        </div>
+      `;
+      }).join('');
+
+      const showreelProj = data.projects[0];
+
+      container.innerHTML = `
+        <div class="rounded-2xl border gold-hairline bg-inkgreen-900/40 p-6 sm:p-10 space-y-10">
+          <div class="border-b gold-hairline pb-8 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div class="max-w-3xl">
+              <span class="text-xs tracking-[0.3em] text-champagne-400 uppercase">SECTOR ${data.number}</span>
+              <h3 class="font-serif text-3xl sm:text-5xl text-wood-100 mt-1">${data.title}</h3>
+              <p class="text-sm text-champagne-500 mt-2">${isZh ? data.subtitleZh : data.subtitleEn}</p>
+              <p class="text-sm text-wood-200 mt-4 leading-relaxed font-light">${isZh ? data.overviewZh : data.overviewEn}</p>
+            </div>
+            <button onclick="openMediaModal('${showreelProj.name.replace(/'/g, "\\'")}', '${showreelProj.img}')"
+              class="self-start lg:self-end px-5 py-2.5 rounded-full border gold-hairline-strong text-xs tracking-editorial uppercase text-wood-100 hover:bg-champagne-500 hover:text-inkgreen-950 transition-all flex items-center space-x-2">
+              <i class="fa-solid fa-film text-xs"></i>
+              <span>${isZh ? '瀏覽此領域影像檔' : 'Domain Media Archive'}</span>
+            </button>
+          </div>
+
+          <!-- 3-Part Detailed Work Breakdown -->
+          <div>
+            <h4 class="text-xs tracking-[0.28em] uppercase text-wood-300 mb-5">
+              ${isZh ? '核心工作三維度拆解 (Three-Part Execution Scope)' : 'Three-Part Execution Scope'}
+            </h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              ${pillarsHtml}
+            </div>
+          </div>
+
+          <!-- Project Video Archive Grid -->
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <h4 class="text-xs tracking-[0.28em] uppercase text-wood-300">
+                ${isZh ? '代表項目影片紀錄 (Selected Video References)' : 'Selected Project Video References'}
+              </h4>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${projectsHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // Switch Role Tab
+    function selectRoleTab(roleKey) {
+      currentRole = roleKey;
+      ['producer', 'showcaller', 'pm'].forEach(key => {
+        const btn = document.getElementById(`tab-${key}`);
+        if (key === roleKey) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+      renderRoleReference(roleKey);
+    }
+
+    // Switch Domain Tab
+    function filterDomain(domainKey) {
+      currentDomain = domainKey;
+      ['luxury', 'gala', 'concert', 'conference'].forEach(key => {
+        const btn = document.getElementById(`dom-btn-${key}`);
+        if (key === domainKey) {
+          btn.classList.add('active-domain', 'gold-hairline-strong', 'bg-inkgreen-800/90');
+          btn.classList.remove('gold-hairline', 'bg-inkgreen-900/50');
+        } else {
+          btn.classList.remove('active-domain', 'gold-hairline-strong', 'bg-inkgreen-800/90');
+          btn.classList.add('gold-hairline', 'bg-inkgreen-900/50');
+        }
+      });
+      renderDomainDetail(domainKey);
+    }
+
+    // Toggle Bilingual Language (CN / EN) across every page section
+    function toggleLanguage() {
+      currentLang = currentLang === 'zh' ? 'en' : 'zh';
+      document.documentElement.lang = currentLang === 'zh' ? 'zh-Hant' : 'en';
+
+      // Update toggle pill highlight
+      const cnSpan = document.getElementById('langLabelCN');
+      const enSpan = document.getElementById('langLabelEN');
+      if (currentLang === 'zh') {
+        cnSpan.className = 'text-champagne-400 font-medium';
+        enSpan.className = 'text-wood-300';
+      } else {
+        cnSpan.className = 'text-wood-300';
+        enSpan.className = 'text-champagne-400 font-medium';
+      }
+
+      // Translate all static data-i18n attributes
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) {
+          if (key === 'contact_title') {
+            el.innerHTML = i18n[currentLang][key];
+          } else {
+            el.textContent = i18n[currentLang][key];
+          }
+        }
+      });
+
+      // Update placeholders in contact form
+      if (currentLang === 'zh') {
+        document.getElementById('senderMessage').placeholder = '請簡述活動性質、預計日期、場地及所需支援...';
+      } else {
+        document.getElementById('senderMessage').placeholder = 'Briefly describe event type, target dates, venue, and required role...';
+      }
+
+      // Re-render dynamic sections in selected language
+      renderRoleReference(currentRole);
+      renderDomainDetail(currentDomain);
+    }
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobileMenu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Lightbox Modal for YouTube Iframe Playback
+    function openMediaModal(titleText, embedUrl) {
+      try {
+        const modal = document.getElementById('mediaModal');
+        const wrapper = document.getElementById('modalPlayerWrapper');
+        const isZh = currentLang === 'zh';
+
+        document.getElementById('modalTitle').textContent = titleText;
+        document.getElementById('modalTag').textContent = isZh ? 'YOUTUBE VIDEO ARCHIVE' : 'YOUTUBE VIDEO ARCHIVE';
+
+        const targetUrl = embedUrl || SIGNATURE_SHOWREEL_URL;
+        const autoplayUrl = targetUrl.includes('?') ? `${targetUrl}&autoplay=1` : `${targetUrl}?autoplay=1`;
+        wrapper.innerHTML = `
+          <iframe
+            class="w-full h-full"
+            src="${autoplayUrl}"
+            title="${titleText}"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+        `;
+
+        modal.classList.remove('hidden');
+      } catch (err) {
+        console.error('Failed to open media modal:', err);
+      }
+    }
+
+    function closeMediaModal() {
+      const modal = document.getElementById('mediaModal');
+      const wrapper = document.getElementById('modalPlayerWrapper');
+      wrapper.innerHTML = '';
+      modal.classList.add('hidden');
+    }
+
+    // Contact Form Submission Handler
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('senderName').value.trim();
+      const role = document.getElementById('inquiryRole').value;
+      const feedback = document.getElementById('formFeedback');
+      const feedbackText = document.getElementById('formFeedbackText');
+
+      if (currentLang === 'zh') {
+        feedbackText.textContent = `感謝 ${name} 的聯繫（諮詢範疇：${role}）。Vicky Cho 已收到您的聯絡資料與信息，將於 24 小時內親自與您回覆。`;
+      } else {
+        feedbackText.textContent = `Thank you, ${name}. Your inquiry regarding "${role}" has been recorded. Vicky Cho will respond personally within 24 hours.`;
+      }
+
+      feedback.classList.remove('hidden');
+      e.target.reset();
+    }
+
+    // Initialize default views on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderRoleReference('producer');
+      renderDomainDetail('luxury');
+    });
+  </script>
+</body>
+</html>
